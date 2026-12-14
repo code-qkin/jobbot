@@ -1,0 +1,13 @@
+import { createHash, randomUUID } from 'node:crypto';
+import { setting, setSetting } from './store.ts';
+import type { GmailMessageRecord } from './gmail-records.ts';
+import { messageCategory } from './gmail-records.ts';
+
+export type NotificationKind = 'interview' | 'assessment' | 'application_update' | 'recruiter' | 'rejection' | 'company_follow_up';
+export type Notification = { id: string; kind: NotificationKind; sourceKind: 'gmail_message' | 'gmail_thread'; sourceId: string; fingerprint: string; title: string; summary: string; state: 'new' | 'read' | 'dismissed' | 'resolved'; priority: 'normal' | 'high'; actionHref: string; createdAt: string; updatedAt: string };
+const read = () => setting<Notification[]>('notifications') ?? [];
+const write = (items: Notification[]) => setSetting('notifications', items.slice(0, 5000));
+function kindFor(category: ReturnType<typeof messageCategory>): NotificationKind | null { return category === 'interview' ? 'interview' : category === 'assessment' ? 'assessment' : category === 'application' ? 'application_update' : category === 'recruiter' ? 'recruiter' : category === 'rejection' ? 'rejection' : category === 'company' ? 'company_follow_up' : null; }
+export function upsertNotifications(messages: GmailMessageRecord[]): Notification[] { const items = read(); const fingerprints = new Set(items.map(item => item.fingerprint)); const now = new Date().toISOString(); for (const message of messages) { const kind = kindFor(messageCategory(message)); for (const prior of items) if (prior.sourceId === message.recordId && prior.kind !== kind && prior.state === 'new') { prior.state = 'resolved'; prior.updatedAt = now; } if (!kind) continue; const fingerprint = createHash('sha256').update(`notification-v1:${message.id}:${kind}`).digest('hex'); if (fingerprints.has(fingerprint)) continue; const item: Notification = { id: randomUUID(), kind, sourceKind: 'gmail_message', sourceId: message.recordId, fingerprint, title: message.subject || 'New Gmail signal', summary: message.snippet || 'Review this message in Inbox.', state: 'new', priority: kind === 'interview' || kind === 'assessment' ? 'high' : 'normal', actionHref: '/inbox', createdAt: now, updatedAt: now }; items.push(item); fingerprints.add(fingerprint); } write(items); return items; }
+export function listNotifications(state?: Notification['state']) { return read().filter(item => !state || item.state === state); }
+export function updateNotification(id: string, state: Notification['state']) { const items = read(); const item = items.find(entry => entry.id === id); if (!item) return null; item.state = state; item.updatedAt = new Date().toISOString(); write(items); return item; }

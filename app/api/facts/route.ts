@@ -1,0 +1,6 @@
+import { authenticated, sameOrigin } from '../../../lib/auth';
+import { listCandidateFacts, setFactState, syncProfileSkills } from '../../../lib/candidate-facts';
+import { setting, type Profile } from '../../../lib/store';
+import type { FactState } from '../../../lib/candidate-facts';
+export async function GET() { if (!await authenticated()) return Response.json({ error: 'Sign in required' }, { status: 401 }); const profile = setting<Profile>('profile'); if (profile) syncProfileSkills(profile); return Response.json(listCandidateFacts(), { headers: { 'Cache-Control': 'no-store' } }); }
+export async function POST(request: Request) { if (!await authenticated()) return Response.json({ error: 'Sign in required' }, { status: 401 }); if (!sameOrigin(request)) return Response.json({ error: 'Invalid request origin' }, { status: 403 }); const body = await request.json().catch(() => null); const states: FactState[] = ['proposed', 'confirmed', 'rejected', 'superseded']; if (typeof body?.id !== 'string' || !states.includes(body.state)) return Response.json({ error: 'Invalid fact update' }, { status: 400 }); const fact = setFactState(body.id, body.state); return fact ? Response.json(fact) : Response.json({ error: 'Fact not found' }, { status: 404 }); }

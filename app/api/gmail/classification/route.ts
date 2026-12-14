@@ -1,0 +1,6 @@
+import { z } from 'zod';
+import { authenticated, sameOrigin } from '../../../../lib/auth';
+import { correctGmailCategory } from '../../../../lib/gmail-records';
+import { upsertNotifications } from '../../../../lib/notifications';
+const schema = z.object({ recordId: z.string().min(1), category: z.enum(['application', 'interview', 'assessment', 'recruiter', 'rejection', 'company', 'other']), expectedRevision: z.number().int().positive() });
+export async function POST(request: Request) { if (!await authenticated()) return Response.json({ error: 'Sign in required' }, { status: 401 }); if (!sameOrigin(request)) return Response.json({ error: 'Invalid request origin' }, { status: 403 }); const parsed = schema.safeParse(await request.json().catch(() => null)); if (!parsed.success) return Response.json({ error: 'Invalid classification correction' }, { status: 400 }); try { const item = correctGmailCategory(parsed.data.recordId, parsed.data.category, parsed.data.expectedRevision); if (item) upsertNotifications([item]); return item ? Response.json(item) : Response.json({ error: 'Message not found' }, { status: 404 }); } catch (error) { return Response.json({ error: error instanceof Error ? error.message : 'Message changed' }, { status: 409 }); } }

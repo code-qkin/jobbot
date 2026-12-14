@@ -1,0 +1,5 @@
+import { authenticated, sameOrigin } from '../../../lib/auth';
+import { listProjects, setProjectState } from '../../../lib/project-queue';
+import { filterEarlyProjects } from '../../../lib/project-qualifier';
+export async function GET() { if (!await authenticated()) return Response.json({ error: 'Sign in required' }, { status: 401 }); return Response.json(filterEarlyProjects(listProjects()), { headers: { 'Cache-Control': 'no-store' } }); }
+export async function POST(request: Request) { if (!await authenticated()) return Response.json({ error: 'Sign in required' }, { status: 401 }); if (!sameOrigin(request)) return Response.json({ error: 'Invalid request origin' }, { status: 403 }); const body = await request.json().catch(() => null); if (typeof body?.id !== 'string' || !['new', 'watching', 'dismissed', 'contacted'].includes(body?.state)) return Response.json({ error: 'Invalid project update' }, { status: 400 }); const item = setProjectState(body.id, body.state); return item ? Response.json(item) : Response.json({ error: 'Project not found' }, { status: 404 }); }

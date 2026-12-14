@@ -1,0 +1,98 @@
+{
+  "name": "Abubakr Alabi Akinkunmi",
+  "focus": "Full-stack web development",
+  "status": "draft",
+  "skillsConfirmedByUser": true,
+  "proficiencySource": "User self-assessment: mark everything as strong",
+  "skills": {
+    "JavaScript": "strong",
+    "TypeScript": "strong",
+    "PHP": "strong",
+    "SQL": "strong",
+    "HTML": "strong",
+    "CSS": "strong",
+    "React": "strong",
+    "Next.js": "strong",
+    "Vue.js": "strong",
+    "Tailwind CSS": "strong",
+    "Vite": "strong",
+    "Laravel": "strong",
+    "Node.js": "strong",
+    "REST APIs": "strong",
+    "Authentication": "strong",
+    "Firebase": "strong",
+    "Supabase": "strong",
+    "PostgreSQL": "strong",
+    "Zustand": "strong",
+    "TanStack Query": "strong",
+    "TanStack Table": "strong",
+    "Framer Motion": "strong",
+    "Dashboard development": "strong",
+    "Inventory systems": "strong",
+    "Booking flows": "strong",
+    "Real-time feeds": "strong",
+    "Express": "strong",
+    "MySQL": "strong",
+    "SQLite": "strong",
+    "Docker": "strong",
+    "CI/CD": "strong",
+    "WebSockets": "strong",
+    "Agile/Scrum": "strong",
+    "AI coding tools": "strong",
+    "AI model API integration": "strong",
+    "AI agent development": "strong",
+    "Prompt engineering": "strong",
+    "Retrieval-augmented generation (RAG)": "strong",
+    "Model training": "strong"
+  },
+  "jobPreferences": {
+    "roles": [
+      "all skill-relevant roles"
+    ],
+    "workModes": [
+      "remote",
+      "onsite",
+      "hybrid"
+    ],
+    "openToRelocation": true,
+    "remoteWorkLocation": "Nigeria",
+    "locations": [
+      "worldwide"
+    ],
+    "industries": [
+      "all relevant industries"
+    ],
+    "companyPriorities": [
+      "newly launched companies",
+      "early-stage startups",
+      "AI startups"
+    ],
+    "opportunityDiscovery": {
+      "includePreLaunchAndBuildingStage": true,
+      "includeCompaniesWithoutAdvertisedJobs": true,
+      "sectors": [
+        "all relevant industries",
+        "Web3",
+        "crypto",
+        "NFTs",
+        "trading",
+        "AI"
+      ],
+      "opportunityTypes": [
+        "advertised jobs",
+        "contracts",
+        "bounties",
+        "grants",
+        "collaborations",
+        "potential outreach leads"
+      ],
+      "requireApprovalBeforeOutreach": true
+    },
+    "checkLocationEligibility": true,
+    "salary": null,
+    "notificationChannel": [
+      "dashboard",
+      "email"
+    ]
+  }
+}

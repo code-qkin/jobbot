@@ -1,0 +1,44 @@
+# dependencies
+node_modules/
+
+# next.js & build outputs
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# local environment & secrets
+.env*
+!.env.example
+LOCAL_LOGIN.txt
+
+# local data & databases
+data/
+*.sqlite
+*.sqlite-*
+*.db
+
+# debug & logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# os & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.vercel
+
+# local AI agent instructions & internal handoff docs
+.claude/
+.codex/
+.openai/
+AGENTS.md
+CLAUDE.md
+AGENT_MODEL_POLICY.md
+docs/LUNA_*
+docs/SOL_*

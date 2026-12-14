@@ -1,0 +1,5 @@
+import { z } from 'zod';
+import { authenticated, sameOrigin } from '../../../lib/auth';
+import { listNotifications, updateNotification } from '../../../lib/notifications';
+export async function GET() { if (!await authenticated()) return Response.json({ error: 'Sign in required' }, { status: 401 }); return Response.json(listNotifications(), { headers: { 'Cache-Control': 'private, no-store' } }); }
+export async function POST(request: Request) { if (!await authenticated()) return Response.json({ error: 'Sign in required' }, { status: 401 }); if (!sameOrigin(request)) return Response.json({ error: 'Invalid request origin' }, { status: 403 }); const parsed = z.object({ id: z.string().min(1), state: z.enum(['new', 'read', 'dismissed', 'resolved']) }).safeParse(await request.json().catch(() => null)); if (!parsed.success) return Response.json({ error: 'Invalid notification update' }, { status: 400 }); const item = updateNotification(parsed.data.id, parsed.data.state); return item ? Response.json(item) : Response.json({ error: 'Notification not found' }, { status: 404 }); }
